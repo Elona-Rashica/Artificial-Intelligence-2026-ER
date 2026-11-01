@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1258" height="2018" viewBox="0 0 1258 2018">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="start" xml:space="preserve">Search tree: Rotating Workforce Scheduling</text>
+<text x="20.0" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Small instance: 3 employees (rows E1-E3, each row is one week of the rotation), 7 days,</text>
+<text x="20.0" y="77.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">shifts D (day), N (night), - (day off).</text>
+<text x="20.0" y="96.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Variables: the 21 cells, filled day by day.  Domain: {D, N, -}.  Initial state: empty schedule.</text>
+<text x="20.0" y="115.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Constraints: every day exactly 1 D, 1 N, 1 off;  N may not be followed by D;</text>
+<text x="20.0" y="134.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">at most 3 working days in a row.   Goal: all 21 cells filled without breaking a constraint.</text>
+<text x="20.0" y="153.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">DFS with backtracking: the leftmost valid child is always expanded first, until a dead end.</text>
+<rect x="20" y="168" width="22" height="15" rx="3" fill="#ffffff" stroke="#334155"/>
+<text x="48.0" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">expanded</text>
+<rect x="112.8" y="168" width="22" height="15" rx="3" fill="#ffffff" stroke="#64748b" stroke-dasharray="4 3"/>
+<text x="140.8" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">generated, not expanded</text>
+<rect x="304.59999999999997" y="168" width="22" height="15" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+<text x="332.6" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">breaks a constraint</text>
+<rect x="469.99999999999994" y="168" width="22" height="15" rx="3" fill="#fff7ed" stroke="#ea580c"/>
+<text x="498.0" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">all children fail: backtrack</text>
+<line x1="698.8" y1="176" x2="724.8" y2="176" stroke="#2563eb" stroke-width="2.2"/>
+<text x="730.8" y="180.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">followed branch</text>
+<text x="14.0" y="240.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 0</text>
+<text x="14.0" y="392.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 1</text>
+<text x="14.0" y="544.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 2</text>
+<text x="14.0" y="696.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 3</text>
+<text x="14.0" y="848.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 4</text>
+<text x="14.0" y="1000.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 5</text>
+<text x="14.0" y="1152.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 6</text>
+<text x="14.0" y="1304.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 7</text>
+<text x="14.0" y="1456.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 8</text>
+<text x="14.0" y="1608.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 9</text>
+<text x="14.0" y="1760.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 10</text>
+<text x="14.0" y="1912.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 11</text>
+<line x1="520.2" y1="300.0" x2="365.4" y2="372.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="387.2" y="335.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="424.2" y="347.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E1 = D</text>
+<line x1="520.2" y1="300.0" x2="520.2" y2="372.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="483.2" y="335.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="520.2" y="347.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E1 = N</text>
+<line x1="520.2" y1="300.0" x2="675.0" y2="372.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="579.2" y="335.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="616.2" y="347.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E1 = -</text>
+<line x1="365.4" y1="452.0" x2="193.1" y2="524.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="221.5" y="487.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="258.5" y="499.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E2 = D</text>
+<line x1="365.4" y1="452.0" x2="383.0" y2="524.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="339.3" y="487.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="376.3" y="499.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E2 = N</text>
+<line x1="365.4" y1="452.0" x2="537.8" y2="524.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="435.3" y="487.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="472.3" y="499.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E2 = -</text>
+<line x1="383.0" y1="604.0" x2="175.5" y2="676.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="217.3" y="639.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="254.3" y="651.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E3 = D</text>
+<line x1="383.0" y1="604.0" x2="400.5" y2="676.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="356.8" y="639.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="393.8" y="651.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E3 = N</text>
+<line x1="383.0" y1="604.0" x2="590.4" y2="676.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="474.6" y="639.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="511.6" y="651.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Mon E3 = -</text>
+<line x1="590.4" y1="756.0" x2="435.6" y2="828.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="457.4" y="791.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="494.4" y="803.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E1 = D</text>
+<line x1="590.4" y1="756.0" x2="590.4" y2="828.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="553.4" y="791.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="590.4" y="803.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E1 = N</text>
+<line x1="590.4" y1="756.0" x2="745.2" y2="828.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="649.4" y="791.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="686.4" y="803.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E1 = -</text>
+<line x1="435.6" y1="908.0" x2="263.2" y2="980.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="291.7" y="943.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="328.7" y="955.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E2 = D</text>
+<line x1="435.6" y1="908.0" x2="453.1" y2="980.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="409.5" y="943.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="446.5" y="955.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E2 = N</text>
+<line x1="435.6" y1="908.0" x2="608.0" y2="980.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="505.5" y="943.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="542.5" y="955.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E2 = -</text>
+<line x1="453.1" y1="1060.0" x2="245.7" y2="1132.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="287.5" y="1095.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="324.5" y="1107.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E3 = D</text>
+<line x1="453.1" y1="1060.0" x2="470.7" y2="1132.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="427.0" y="1095.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="464.0" y="1107.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E3 = N</text>
+<line x1="453.1" y1="1060.0" x2="660.6" y2="1132.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="544.8" y="1095.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="581.8" y="1107.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Tue E3 = -</text>
+<line x1="660.6" y1="1212.0" x2="505.8" y2="1284.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="527.6" y="1247.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="564.6" y="1259.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E1 = D</text>
+<line x1="660.6" y1="1212.0" x2="660.6" y2="1284.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="623.6" y="1247.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="660.6" y="1259.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E1 = N</text>
+<line x1="660.6" y1="1212.0" x2="815.4" y2="1284.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="719.6" y="1247.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="756.6" y="1259.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E1 = -</text>
+<line x1="505.8" y1="1364.0" x2="333.4" y2="1436.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="361.9" y="1399.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="398.9" y="1411.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E2 = D</text>
+<line x1="505.8" y1="1364.0" x2="523.3" y2="1436.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="479.7" y="1399.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="516.7" y="1411.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E2 = N</text>
+<line x1="505.8" y1="1364.0" x2="678.1" y2="1436.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="575.7" y="1399.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="612.7" y="1411.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E2 = -</text>
+<line x1="523.3" y1="1516.0" x2="315.9" y2="1588.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="357.7" y="1551.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="394.7" y="1563.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E3 = D</text>
+<line x1="523.3" y1="1516.0" x2="540.9" y2="1588.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="497.2" y="1551.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="534.2" y="1563.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E3 = N</text>
+<line x1="523.3" y1="1516.0" x2="730.8" y2="1588.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="615.0" y="1551.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="652.0" y="1563.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Wed E3 = -</text>
+<line x1="730.8" y1="1668.0" x2="535.0" y2="1740.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="572.4" y="1703.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="609.4" y="1715.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E1 = D</text>
+<line x1="730.8" y1="1668.0" x2="736.6" y2="1740.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="697.4" y="1703.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="734.4" y="1715.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E1 = N</text>
+<line x1="730.8" y1="1668.0" x2="926.5" y2="1740.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="815.2" y="1703.6" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="852.2" y="1715.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E1 = -</text>
+<line x1="926.5" y1="1836.0" x2="730.8" y2="1892.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="768.2" y="1861.7" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="805.2" y="1873.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E2 = D</text>
+<line x1="926.5" y1="1836.0" x2="909.0" y2="1892.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="878.7" y="1861.7" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="915.7" y="1873.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E2 = N</text>
+<line x1="926.5" y1="1836.0" x2="1122.3" y2="1892.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1010.9" y="1861.7" width="74.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="1047.9" y="1873.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Thu E2 = -</text>
+<rect x="449.8" y="220.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="520.2" y="240.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="520.2" y="256.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 . . . . . . .</text>
+<text x="520.2" y="272.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 . . . . . . .</text>
+<text x="520.2" y="288.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<rect x="295.0" y="372.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="365.4" y="392.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="365.4" y="408.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="365.4" y="424.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 . . . . . . .</text>
+<text x="365.4" y="440.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<rect x="87.6" y="524.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="193.1" y="544.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="193.1" y="560.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="193.1" y="576.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 D . . . . . .</text>
+<text x="193.1" y="592.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<text x="193.1" y="608.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="312.6" y="524.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="383.0" y="544.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="383.0" y="560.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="383.0" y="576.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="383.0" y="592.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<rect x="70.0" y="676.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="175.5" y="696.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="175.5" y="712.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="175.5" y="728.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="175.5" y="744.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 D . . . . . .</text>
+<text x="175.5" y="760.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="295.0" y="676.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="400.5" y="696.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="400.5" y="712.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="400.5" y="728.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="400.5" y="744.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 N . . . . . .</text>
+<text x="400.5" y="760.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="520.0" y="676.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="590.4" y="696.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="590.4" y="712.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="590.4" y="728.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="590.4" y="744.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="365.2" y="828.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="435.6" y="848.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="435.6" y="864.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="435.6" y="880.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="435.6" y="896.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="157.8" y="980.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="263.2" y="1000.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="263.2" y="1016.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="263.2" y="1032.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N D . . . . .</text>
+<text x="263.2" y="1048.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<text x="263.2" y="1064.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="382.8" y="980.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="453.1" y="1000.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="453.1" y="1016.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="453.1" y="1032.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="453.1" y="1048.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="140.2" y="1132.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="245.7" y="1152.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="245.7" y="1168.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="245.7" y="1184.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="245.7" y="1200.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - D . . . . .</text>
+<text x="245.7" y="1216.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="365.2" y="1132.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="470.7" y="1152.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="470.7" y="1168.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="470.7" y="1184.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="470.7" y="1200.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - N . . . . .</text>
+<text x="470.7" y="1216.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="590.2" y="1132.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="660.6" y="1152.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="660.6" y="1168.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="660.6" y="1184.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="660.6" y="1200.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="435.4" y="1284.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="505.8" y="1304.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="505.8" y="1320.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="505.8" y="1336.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="505.8" y="1352.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="227.9" y="1436.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="333.4" y="1456.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="333.4" y="1472.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="333.4" y="1488.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N D . . . .</text>
+<text x="333.4" y="1504.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<text x="333.4" y="1520.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="452.9" y="1436.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="523.3" y="1456.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="523.3" y="1472.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="523.3" y="1488.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="523.3" y="1504.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="210.4" y="1588.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="315.9" y="1608.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="315.9" y="1624.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="315.9" y="1640.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="315.9" y="1656.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - D . . . .</text>
+<text x="315.9" y="1672.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="435.4" y="1588.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="540.9" y="1608.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="540.9" y="1624.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="540.9" y="1640.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="540.9" y="1656.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - N . . . .</text>
+<text x="540.9" y="1672.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="660.4" y="1588.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="730.8" y="1608.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="730.8" y="1624.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="730.8" y="1640.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="730.8" y="1656.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<rect x="441.2" y="1740.0" width="187.6" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="535.0" y="1760.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="535.0" y="1776.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D D . . .</text>
+<text x="535.0" y="1792.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="535.0" y="1808.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="535.0" y="1824.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">&gt; 3 work days in a row</text>
+<rect x="642.8" y="1740.0" width="187.6" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="736.6" y="1760.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="736.6" y="1776.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D N . . .</text>
+<text x="736.6" y="1792.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="736.6" y="1808.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="736.6" y="1824.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">&gt; 3 work days in a row</text>
+<rect x="844.4" y="1740.0" width="164.2" height="96.0" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+<text x="926.5" y="1760.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="926.5" y="1776.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D - . . .</text>
+<text x="926.5" y="1792.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N . . . .</text>
+<text x="926.5" y="1808.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="926.5" y="1824.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#ea580c" text-anchor="middle" xml:space="preserve">dead end: backtrack</text>
+<rect x="660.4" y="1892.0" width="140.8" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="730.8" y="1912.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="730.8" y="1928.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D - . . .</text>
+<text x="730.8" y="1944.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N D . . .</text>
+<text x="730.8" y="1960.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="730.8" y="1976.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">N followed by D</text>
+<rect x="815.2" y="1892.0" width="187.6" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="909.0" y="1912.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="909.0" y="1928.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D - . . .</text>
+<text x="909.0" y="1944.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N N . . .</text>
+<text x="909.0" y="1960.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="909.0" y="1976.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">&gt; 3 work days in a row</text>
+<rect x="1016.8" y="1892.0" width="211.0" height="96.0" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+<text x="1122.3" y="1912.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="1122.3" y="1928.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D - . . .</text>
+<text x="1122.3" y="1944.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N N - . . .</text>
+<text x="1122.3" y="1960.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - - . . . .</text>
+<text x="1122.3" y="1976.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#dc2626" text-anchor="middle" xml:space="preserve">day needs 1 D, 1 N, 1 off</text>
+<rect x="607.8" y="1436.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="678.1" y="1456.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="678.1" y="1472.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D D . . . .</text>
+<text x="678.1" y="1488.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N - . . . .</text>
+<text x="678.1" y="1504.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="590.2" y="1284.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="660.6" y="1304.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="660.6" y="1320.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D N . . . .</text>
+<text x="660.6" y="1336.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="660.6" y="1352.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="745.0" y="1284.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="815.4" y="1304.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="815.4" y="1320.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D - . . . .</text>
+<text x="815.4" y="1336.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N N . . . . .</text>
+<text x="815.4" y="1352.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - - . . . . .</text>
+<rect x="537.6" y="980.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="608.0" y="1000.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="608.0" y="1016.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D D . . . . .</text>
+<text x="608.0" y="1032.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N - . . . . .</text>
+<text x="608.0" y="1048.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="520.0" y="828.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="590.4" y="848.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="590.4" y="864.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D N . . . . .</text>
+<text x="590.4" y="880.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="590.4" y="896.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="674.8" y="828.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="745.2" y="848.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="745.2" y="864.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D - . . . . .</text>
+<text x="745.2" y="880.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 N . . . . . .</text>
+<text x="745.2" y="896.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 - . . . . . .</text>
+<rect x="467.4" y="524.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="537.8" y="544.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="537.8" y="560.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 D . . . . . .</text>
+<text x="537.8" y="576.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 - . . . . . .</text>
+<text x="537.8" y="592.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<rect x="449.8" y="372.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="520.2" y="392.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="520.2" y="408.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 N . . . . . .</text>
+<text x="520.2" y="424.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 . . . . . . .</text>
+<text x="520.2" y="440.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+<rect x="604.6" y="372.0" width="140.8" height="80.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="675.0" y="392.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">   M T W T F S S</text>
+<text x="675.0" y="408.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E1 - . . . . . .</text>
+<text x="675.0" y="424.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E2 . . . . . . .</text>
+<text x="675.0" y="440.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">E3 . . . . . . .</text>
+</svg>

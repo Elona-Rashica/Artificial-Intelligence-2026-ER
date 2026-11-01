@@ -17,6 +17,12 @@ Backtracking:
     a child that already breaks a constraint is never generated, so dead branches
     are cut off as soon as they appear.
 
+Search problem:
+    initial state: the given puzzle
+    actions:       write a digit into the first empty cell (row-major order)
+    goal test:     no empty cell left and no constraint broken
+    path cost:     not relevant, every solution is at depth k
+
 Objective function:
     f(grid) = number of pairs of equal digits that share a row, column or box.
     A complete grid is a solution when f(grid) = 0.
