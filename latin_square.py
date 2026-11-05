@@ -1,4 +1,4 @@
-"""Latin Square - Iterative Deepening Depth First Search (IDDFS) with backtracking.
+"""Latin Square - Iterative Deepening Depth First Search (IDDFS) and backtracking.
 
 Model
 -----
@@ -14,11 +14,19 @@ Domain:
     {1, ..., n} for every cell.
 Hard constraints:
     all-different in every row and every column.
+Search problem:
+    initial state: the empty n x n grid
+    actions:       write a number into the next empty cell (row-major order)
+    goal test:     all n^2 cells filled without breaking a constraint
+    path cost:     not relevant, every solution is at depth n^2
+
 Backtracking:
-    a value that already appears in the cell's row or column is never tried.
+    DFS that fills one cell at a time and undoes it when going back; a value that
+    already appears in the cell's row or column is never tried.
 IDDFS:
-    depth-limited DFS with limit L = 0, 1, 2, ...; every solution is at depth n^2,
-    so the search stops at L = n^2 (or earlier if a limit causes no cutoff: no solution).
+    depth-limited DFS (with the same backtracking) for L = 0, 1, 2, ...; every solution
+    is at depth n^2, so the search stops at L = n^2 (or earlier if a limit causes no
+    cutoff: no solution). Both are run so their node counts can be compared.
 
 Objective function:
     f(grid) = number of pairs of equal numbers in the same row or the same column.
@@ -41,13 +49,24 @@ class LatinSquare:
         self.n = n
         self.nodes = 0
 
+    def _reset(self):
+        n = self.n
+        self.grid = [0] * (n * n)
+        self.row_used = [0] * n  # bitmask of numbers already in each row
+        self.col_used = [0] * n  # bitmask of numbers already in each column
+        self.cutoff = False
+
+    def backtracking(self):
+        """Plain DFS with backtracking: the depth limit n^2 is never a real cutoff."""
+        self._reset()
+        self.nodes = 0
+        return self.grid if self._dls(0, self.n * self.n) else None
+
     def iddfs(self, verbose=True):
         n = self.n
+        self.nodes = 0
         for limit in range(n * n + 1):
-            self.grid = [0] * (n * n)
-            self.row_used = [0] * n  # bitmask of numbers already in each row
-            self.col_used = [0] * n  # bitmask of numbers already in each column
-            self.cutoff = False
+            self._reset()
             before = self.nodes
             found = self._dls(0, limit)
             if verbose:
@@ -94,29 +113,42 @@ def objective(grid, n):
     return conflicts
 
 
-def run(n, verbose=True):
-    print(f"Latin Square n = {n}")
-    print(f"Landscape: n^(n^2) = {sci(n ** (n * n))}, (n!)^n = {sci(factorial(n) ** n)}, "
-          f"worst-case tree nodes (b={n}, d={n * n}): {sci(tree_nodes(n, n * n))}")
-    solver = LatinSquare(n)
-    t = time.time()
-    grid = solver.iddfs(verbose)
-    elapsed = time.time() - t
+def report(name, solver, grid, elapsed):
+    n = solver.n
     if grid is None:
-        print("No Latin square found.")
+        print(f"{name}: no Latin square found.")
         return
-    print(f"IDDFS + backtracking: {solver.nodes} nodes in total, {elapsed:.2f}s")
+    print(f"{name}: {solver.nodes} nodes in total, {elapsed:.2f}s")
     for r in range(n):
         print(" ".join(str(v) for v in grid[r * n:(r + 1) * n]))
     print(f"Objective f = {objective(grid, n)}")
 
 
+def run(n, verbose=True, method="both"):
+    print(f"Latin Square n = {n}")
+    print(f"Landscape: n^(n^2) = {sci(n ** (n * n))}, (n!)^n = {sci(factorial(n) ** n)}, "
+          f"worst-case tree nodes (b={n}, d={n * n}): {sci(tree_nodes(n, n * n))}")
+    solver = LatinSquare(n)
+
+    if method in ("backtracking", "both"):
+        t = time.time()
+        grid = solver.backtracking()
+        report("\nBacktracking (DFS)", solver, grid, time.time() - t)
+
+    if method in ("iddfs", "both"):
+        print()
+        t = time.time()
+        grid = solver.iddfs(verbose)
+        report("IDDFS + backtracking", solver, grid, time.time() - t)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Latin square with IDDFS + backtracking")
+    parser = argparse.ArgumentParser(description="Latin square with IDDFS and backtracking")
     parser.add_argument("n", nargs="?", type=int, default=5)
-    parser.add_argument("-q", "--quiet", action="store_true", help="do not print every iteration")
+    parser.add_argument("-m", "--method", choices=["iddfs", "backtracking", "both"], default="both")
+    parser.add_argument("-q", "--quiet", action="store_true", help="do not print every IDDFS iteration")
     args = parser.parse_args()
-    run(args.n, not args.quiet)
+    run(args.n, not args.quiet, args.method)
 
 
 if __name__ == "__main__":

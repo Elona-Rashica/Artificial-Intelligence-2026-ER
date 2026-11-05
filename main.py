@@ -4,8 +4,10 @@ Run one problem with default settings, or run each module directly for more opti
     python social_golfers.py --help
     python sudoku.py --help
     python latin_square.py --help
+    python search_trees.py
 """
 import latin_square
+import search_trees
 import social_golfers
 import sudoku
 
@@ -13,7 +15,8 @@ import sudoku
 def main():
     print("1. Social Golfers (DFS + backtracking)")
     print("2. Sudoku (BFS + backtracking)")
-    print("3. Latin Square (IDDFS + backtracking)")
+    print("3. Latin Square (IDDFS and backtracking)")
+    print("4. Search trees (8-Puzzle, Missionaries and Cannibals, Rotating Workforce) as SVG")
     choice = input("Choose a problem: ").strip()
     if choice == "1":
         weeks = input("Weeks (empty = search for the maximum): ").strip()
@@ -23,9 +26,14 @@ def main():
             social_golfers.run_max_weeks(8, 4, time_limit=60)
     elif choice == "2":
         level = input("Level (easy / medium / hard): ").strip().lower()
-        sudoku.run(level, sudoku.PUZZLES[level])
+        if level in sudoku.PUZZLES:
+            sudoku.run(level, sudoku.PUZZLES[level])
+        else:
+            print("Unknown level.")
     elif choice == "3":
         latin_square.run(int(input("n: ")))
+    elif choice == "4":
+        search_trees.main()
     else:
         print("Unknown choice.")
 

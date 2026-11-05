@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1195" height="836" viewBox="0 0 1195 836">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20.0" y="34.0" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="start" xml:space="preserve">Search tree: 8-Puzzle</text>
+<text x="20.0" y="58.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">State: positions of the 8 tiles and the blank (_) on a 3x3 board.</text>
+<text x="20.0" y="77.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Initial state: the board on top.   Goal: 1 2 3 / 4 5 6 / 7 8 _</text>
+<text x="20.0" y="96.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Actions: move the blank Up, Down, Left or Right (b &lt;= 4).   Path cost: 1 per move.</text>
+<text x="20.0" y="115.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="normal" fill="#334155" text-anchor="start" xml:space="preserve">Full tree to depth 2, then one branch (towards the goal) to depth 4.</text>
+<rect x="20" y="130" width="22" height="15" rx="3" fill="#ffffff" stroke="#334155"/>
+<text x="48.0" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">expanded</text>
+<rect x="112.8" y="130" width="22" height="15" rx="3" fill="#ffffff" stroke="#64748b" stroke-dasharray="4 3"/>
+<text x="140.8" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">generated, not expanded</text>
+<rect x="304.59999999999997" y="130" width="22" height="15" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<text x="332.6" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">repeated state</text>
+<line x1="440.99999999999994" y1="138" x2="466.99999999999994" y2="138" stroke="#2563eb" stroke-width="2.2"/>
+<text x="473.0" y="142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="normal" fill="#0f172a" text-anchor="start" xml:space="preserve">followed branch</text>
+<text x="14.0" y="202.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 0</text>
+<text x="14.0" y="338.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 1</text>
+<text x="14.0" y="474.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 2</text>
+<text x="14.0" y="610.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 3</text>
+<text x="14.0" y="746.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start" xml:space="preserve">depth 4</text>
+<line x1="617.4" y1="246.0" x2="219.2" y2="318.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="359.9" y="281.6" width="21.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="370.5" y="293.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Up</text>
+<line x1="617.4" y1="246.0" x2="496.4" y2="318.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="525.1" y="281.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="542.3" y="293.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="617.4" y1="246.0" x2="738.5" y2="318.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="675.3" y="281.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="692.5" y="293.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="617.4" y1="246.0" x2="1015.6" y2="318.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="843.8" y="281.6" width="41.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="864.3" y="293.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Right</text>
+<line x1="219.2" y1="382.0" x2="132.6" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="148.3" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="165.5" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="219.2" y1="382.0" x2="236.7" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="212.8" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="230.0" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="219.2" y1="382.0" x2="305.7" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="252.3" y="417.6" width="41.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="272.8" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Right</text>
+<line x1="496.4" y1="382.0" x2="409.8" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="432.1" y="417.6" width="21.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="442.7" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Up</text>
+<line x1="496.4" y1="382.0" x2="513.9" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="490.0" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="507.2" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="496.4" y1="382.0" x2="582.9" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="529.5" y="417.6" width="41.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="550.0" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Right</text>
+<line x1="738.5" y1="382.0" x2="651.9" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="674.2" y="417.6" width="21.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="684.8" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Up</text>
+<line x1="738.5" y1="382.0" x2="720.9" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="710.4" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="727.6" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="738.5" y1="382.0" x2="825.0" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="771.6" y="417.6" width="41.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="792.1" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Right</text>
+<line x1="1015.6" y1="382.0" x2="929.1" y2="454.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="951.4" y="417.6" width="21.2" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="962.0" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Up</text>
+<line x1="1015.6" y1="382.0" x2="998.1" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="987.6" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="1004.8" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="1015.6" y1="382.0" x2="1102.2" y2="454.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1052.1" y="417.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="1069.3" y="429.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="929.1" y1="518.0" x2="877.0" y2="590.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="879.6" y="553.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="896.8" y="565.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="929.1" y1="518.0" x2="981.1" y2="590.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="944.2" y="553.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="961.4" y="565.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="981.1" y1="654.0" x2="894.6" y2="726.0" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="910.3" y="689.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="927.5" y="701.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Down</text>
+<line x1="981.1" y1="654.0" x2="963.6" y2="726.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="953.1" y="689.6" width="34.4" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="970.3" y="701.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Left</text>
+<line x1="981.1" y1="654.0" x2="1067.7" y2="726.0" stroke="#94a3b8" stroke-width="1.2"/>
+<rect x="1014.3" y="689.6" width="41.0" height="15" rx="3" fill="#ffffff" opacity="0.9"/>
+<text x="1034.8" y="701.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1e3a8a" text-anchor="middle" xml:space="preserve">Right</text>
+<rect x="589.9" y="182.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="617.4" y="202.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="617.4" y="218.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 2</text>
+<text x="617.4" y="234.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="191.7" y="318.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="219.2" y="338.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 _ 6</text>
+<text x="219.2" y="354.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 3 2</text>
+<text x="219.2" y="370.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="70.0" y="454.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="132.6" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="132.6" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 2</text>
+<text x="132.6" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="132.6" y="522.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+<rect x="209.2" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="236.7" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 1 6</text>
+<text x="236.7" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 3 2</text>
+<text x="236.7" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="278.2" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="305.7" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 6 _</text>
+<text x="305.7" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 3 2</text>
+<text x="305.7" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="468.9" y="318.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="496.4" y="338.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="496.4" y="354.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 7 2</text>
+<text x="496.4" y="370.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 _ 8</text>
+<rect x="347.2" y="454.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="409.8" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="409.8" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 2</text>
+<text x="409.8" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="409.8" y="522.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+<rect x="486.4" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="513.9" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="513.9" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 7 2</text>
+<text x="513.9" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 4 8</text>
+<rect x="555.4" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="582.9" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="582.9" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 7 2</text>
+<text x="582.9" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 8 _</text>
+<rect x="711.0" y="318.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="738.5" y="338.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="738.5" y="354.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 5 2</text>
+<text x="738.5" y="370.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="624.4" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="651.9" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 3 6</text>
+<text x="651.9" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 5 2</text>
+<text x="651.9" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="693.4" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="720.9" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="720.9" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 5 2</text>
+<text x="720.9" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 7 8</text>
+<rect x="762.4" y="454.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="825.0" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="825.0" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 2</text>
+<text x="825.0" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="825.0" y="522.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+<rect x="988.1" y="318.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="1015.6" y="338.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="1015.6" y="354.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 _</text>
+<text x="1015.6" y="370.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="901.6" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="929.1" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 _</text>
+<text x="929.1" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 6</text>
+<text x="929.1" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="814.4" y="590.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="877.0" y="610.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="877.0" y="626.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 _</text>
+<text x="877.0" y="642.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="877.0" y="658.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+<rect x="953.6" y="590.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+<text x="981.1" y="610.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 _ 3</text>
+<text x="981.1" y="626.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 6</text>
+<text x="981.1" y="642.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="867.1" y="726.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="894.6" y="746.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 2 3</text>
+<text x="894.6" y="762.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 6</text>
+<text x="894.6" y="778.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="936.1" y="726.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="963.6" y="746.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">_ 1 3</text>
+<text x="963.6" y="762.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 6</text>
+<text x="963.6" y="778.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<rect x="1005.1" y="726.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="1067.7" y="746.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 _</text>
+<text x="1067.7" y="762.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 6</text>
+<text x="1067.7" y="778.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="1067.7" y="794.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+<rect x="970.6" y="454.0" width="55.0" height="64.0" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="998.1" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="998.1" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 2 8</text>
+<text x="998.1" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 _</text>
+<rect x="1039.6" y="454.0" width="125.2" height="80.0" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="1102.2" y="474.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">1 3 6</text>
+<text x="1102.2" y="490.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">5 _ 2</text>
+<text x="1102.2" y="506.0" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="normal" fill="#0f172a" text-anchor="middle" xml:space="preserve">4 7 8</text>
+<text x="1102.2" y="522.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="normal" fill="#94a3b8" text-anchor="middle" xml:space="preserve">repeated state</text>
+</svg>

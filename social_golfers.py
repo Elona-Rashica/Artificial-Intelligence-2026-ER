@@ -21,9 +21,17 @@ a group, it is not a heuristic):
     their first golfer, so the first slot of a group always gets the smallest golfer that
     is still free in that week.
 
+Search problem:
+    initial state: the empty schedule, no slot assigned
+    actions:       put a golfer into the next free slot (week, group, position)
+    goal test:     all w * g * p slots filled without breaking a constraint
+    path cost:     not relevant, every solution is at depth w * g * p
+
 Objective function:
     f(S) = sum over all pairs {i, j} of max(0, meetings(i, j) - 1)
     S is a solution when f(S) = 0 (and every week is a partition of the golfers).
+    The question "for how many weeks?" is the optimization version:
+    maximize w such that a schedule S with f(S) = 0 exists (upper bound (n-1) / (p-1)).
 
 Landscape (size of the search space):
     naive (every golfer picks one of g groups each week):  g^(n*w)
@@ -103,7 +111,7 @@ class SocialGolfers:
         return False
 
 
-def objective(schedule, n):
+def objective(schedule):
     """f(S) = sum over pairs of max(0, meetings - 1); 0 means a valid schedule."""
     meetings = {}
     for week in schedule:
@@ -157,7 +165,7 @@ def run(g, p, w, time_limit):
         return None
     print(f"Found with DFS + backtracking: {solver.nodes} nodes, {elapsed:.2f}s")
     print_schedule(schedule)
-    print(f"Objective f(S) = {objective(schedule, n)}, every week a partition: {is_partition(schedule, n)}")
+    print(f"Objective f(S) = {objective(schedule)}, every week a partition: {is_partition(schedule, n)}")
     return schedule
 
 
