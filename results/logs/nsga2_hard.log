@@ -1,0 +1,29 @@
+=== data/torso/hard.gr: n = 2426, m = 253895 ===
+NSGA-II: population 50, OX crossover p = 0.9, swap mutation p = 0.5, t mutation p = 0.3, init = mixed, seed 1
+  gen    1:    100 evaluations,  14 points on the first front, archive HV 0.10751
+  gen    2:    150 evaluations,  19 points on the first front, archive HV 0.10760
+  gen    3:    200 evaluations,  31 points on the first front, archive HV 0.10828
+  gen    4:    250 evaluations,  39 points on the first front, archive HV 0.10830
+  gen    5:    300 evaluations,  39 points on the first front, archive HV 0.10840
+  gen    6:    350 evaluations,  43 points on the first front, archive HV 0.10908
+  gen    7:    400 evaluations,  41 points on the first front, archive HV 0.10909
+  gen    8:    450 evaluations,  44 points on the first front, archive HV 0.10909
+  gen    9:    500 evaluations,  45 points on the first front, archive HV 0.10909
+  gen   10:    550 evaluations,  42 points on the first front, archive HV 0.10999
+  gen   11:    600 evaluations,  43 points on the first front, archive HV 0.10999
+  gen   12:    650 evaluations,  42 points on the first front, archive HV 0.10999
+  gen   13:    700 evaluations,  42 points on the first front, archive HV 0.10999
+  gen   14:    750 evaluations,  42 points on the first front, archive HV 0.11203
+  gen   15:    800 evaluations,  42 points on the first front, archive HV 0.11219
+  gen   16:    850 evaluations,  44 points on the first front, archive HV 0.11220
+  gen   17:    900 evaluations,  44 points on the first front, archive HV 0.11222
+  gen   18:    950 evaluations,  45 points on the first front, archive HV 0.11222
+
+18 generations, 950 evaluations, 607.2s
+  final population, first front (size, width): [(2426, 499), (501, 496), (493, 483), (473, 462), (460, 455), (452, 439), (448, 435), (432, 427), (420, 413), (408, 404), (406, 398), (392, 382), (371, 367), (361, 358), (356, 346), (341, 340), (337, 327), (316, 315), (309, 308), (288, 287), (286, 284), (274, 273), (263, 261), (251, 250), (240, 238), (225, 224), (220, 219), (206, 205), (195, 194), (187, 186), (181, 180), (174, 173), (159, 158), (138, 137), (121, 120), (115, 114), (108, 107), (90, 89), (77, 76), (58, 57), (42, 41), (32, 31), (15, 14), (6, 5), (1, 0)]
+  final population HV = 0.10510
+  archive front: [(2426, 499), (2375, 498), (2373, 497), (517, 496), (516, 495), (515, 494), (514, 493), (513, 492), (512, 491), (511, 490), (510, 489), (509, 488), (508, 487), (507, 486), (506, 485), (505, 484), (504, 483), (503, 482), (502, 481), (501, 480), (500, 479), (499, 478), (498, 477), (497, 476), (496, 475)] ...
+  archive HV = 0.11222
+
+  20 decision vectors (HV 0.10684) saved to results\torso_hard_nsga2.json
+
