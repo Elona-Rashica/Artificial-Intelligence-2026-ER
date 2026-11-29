@@ -1,0 +1,30 @@
+=== data/torso/hard.gr: n = 2426 vertices, m = 253895 edges (read in 0.4s) ===
+Landscape: n! * n = 2426! * 2426 ~ 10^7164
+random permutation           width(t=0) =  501   front points =  502   HV = 0.10349
+  (one evaluation: 0.342s)
+min-degree (12.5s)           width(t=0) =  499   front points =  500   HV = 0.10663
+Simulated annealing, 19 target widths x 31.6s (maximize the torso size with width <= w):
+  w <=   0: torso size     1 ->     1  (43 iterations, 43 accepted)
+  w <=  27: torso size    28 ->    28  (42 iterations, 42 accepted)
+  w <=  55: torso size    56 ->    56  (40 iterations, 40 accepted)
+  w <=  83: torso size    84 ->    84  (33 iterations, 33 accepted)
+  w <= 111: torso size   112 ->   112  (51 iterations, 51 accepted)
+  w <= 138: torso size   139 ->   139  (50 iterations, 50 accepted)
+  w <= 166: torso size   167 ->   167  (42 iterations, 42 accepted)
+  w <= 194: torso size   195 ->   195  (40 iterations, 40 accepted)
+  w <= 222: torso size   223 ->   223  (43 iterations, 43 accepted)
+  w <= 250: torso size   251 ->   251  (41 iterations, 41 accepted)
+  w <= 277: torso size   278 ->   278  (41 iterations, 41 accepted)
+  w <= 305: torso size   306 ->   306  (38 iterations, 38 accepted)
+  w <= 333: torso size   334 ->   334  (39 iterations, 39 accepted)
+  w <= 361: torso size   362 ->   362  (40 iterations, 40 accepted)
+  w <= 388: torso size   389 ->   389  (41 iterations, 41 accepted)
+  w <= 416: torso size   417 ->   417  (41 iterations, 41 accepted)
+  w <= 444: torso size   446 ->   446  (42 iterations, 42 accepted)
+  w <= 472: torso size   474 ->   475  (42 iterations, 42 accepted)
+  w <= 498: torso size   501 ->   501  (49 iterations, 49 accepted)
+Front from min-degree HV = 0.10663, archive HV = 0.10671
+Final answer: 20 decision vectors, HV = 0.10133
+  (size, width): (2426, 499)  (470, 467)  (438, 436)  (406, 405)  (376, 375)  (360, 359)  (344, 343)  (313, 312)  (282, 281)  (251, 250)  (235, 234)  (219, 218)  (188, 187)  (172, 171)  (156, 155)  (125, 124)  (109, 108)  (93, 92)  (62, 61)  (31, 30)
+Submission written to results/torso_hard_sa.json
+

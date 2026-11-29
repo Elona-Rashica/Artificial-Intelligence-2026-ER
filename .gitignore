@@ -1,4 +1,6 @@
 .claude/
-docs/notes/
+docs/
 __pycache__/
 .venv/
+.agents/
+
