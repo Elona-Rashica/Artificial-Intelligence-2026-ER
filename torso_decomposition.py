@@ -12,8 +12,9 @@ a threshold t in {0, ..., n-1}.
     - The torso is the last n - t vertices of the permutation: size = n - t.
     - width = the largest out-degree (with the fill-in edges) of a vertex in the torso.
 Two objectives: maximize the size (small t) and minimize the width. The answer is a set
-of at most 20 decision vectors approximating the Pareto front, scored by hypervolume
-(widths above 500 count as 501).
+of at most 20 decision vectors approximating the Pareto front, scored by hypervolume.
+ESA evaluator rule: if ANY vertex of the permutation (also before t) gets a degree above 500,
+the evaluation stops and the vector gets width 501 (see width_at).
 
 Representation:
     a permutation of the n vertices + the threshold t.
@@ -26,10 +27,12 @@ Evaluation (elimination game, O(n + fill)):
     filled graph as adding all the edges among the out-neighbours of u at once.)
 
 Objective function:
-    For the whole answer (a set of points): the hypervolume in the (size, width) plane with
-    reference point (size 0, width 501), divided by n * 501 so that it is in [0, 1]:
-        HV = sum over the points (sorted by size) of (size_i - size_{i+1}) * (501 - width_i)
-    Higher is better. (The reference point is our choice, ESA's scoring may scale it differently.)
+    ESA score (official evaluator, see score()): fitness of one vector = [width, t], both
+    minimized; score of the answer = -hypervolume of these points with reference point (n, n):
+        score = -sum over the points (sorted by size) of (size_i - size_{i+1}) * (n - width_i)
+    Lower (more negative) is better; easy: about -1.8 million.
+    Internal measure (hypervolume()): the same area with reference width 501, divided by
+    n * 501 so that it is in [0, 1]. Higher is better.
     Two objectives are turned into one with the epsilon-constraint method: for a target
     width w, a single local search maximizes
         f_w(perm) = largest torso size n - t with width(t) <= w.
@@ -62,6 +65,15 @@ import random
 import time
 
 W_MAX = 501  # widths above 500 are scored as 501
+MAX_TW = 500  # ESA evaluator: if ANY vertex of the permutation (also before t) gets a degree
+              # above 500, the evaluation stops and the vector gets width 501
+
+
+def width_at(degrees, t):
+    """Width of the torso from position t, exactly as the ESA evaluator scores it."""
+    if max(degrees) > MAX_TW:
+        return W_MAX
+    return max(degrees[t:])
 
 
 def read_graph(path):
@@ -102,6 +114,8 @@ def out_degrees(adj, perm):
 def front(degrees):
     """Pareto front of one permutation: [(size, width)], size decreasing, width decreasing."""
     n = len(degrees)
+    if max(degrees) > MAX_TW:                # ESA: the whole permutation is invalid
+        return [(n, W_MAX)]
     points = []
     best = -1
     for t in range(n - 1, -1, -1):          # suffix maximum from the end
@@ -124,6 +138,34 @@ def hypervolume(points, n):
         next_size = pts[i + 1][0] if i + 1 < len(pts) else 0
         area += (size - next_size) * (W_MAX - width)
     return area / (n * W_MAX)
+
+
+# --- the pygmo / ESA sign convention -------------------------------------------------------
+# pygmo minimizes every objective, so "maximize size" is written as "minimize -size" and a
+# quality that should be maximized (the hypervolume) is reported with a minus sign.
+def fitness(adj, x):
+    """Fitness of one decision vector x = [p_1, ..., p_n, t] as in the ESA evaluator (UDP):
+    [width, t], both minimized (width 501 if any vertex has a degree above 500)."""
+    perm, t = x[:-1], x[-1]
+    return [width_at(out_degrees(adj, perm), t), t]
+
+
+def esa_area(points, n):
+    """Hypervolume of (size, width) points as the ESA evaluator computes it: fitness (width, t)
+    with t = n - size, reference point (n, n), not normalized."""
+    area, width = 0, n
+    pts = sorted(points, reverse=True)
+    for i, (size, w) in enumerate(pts):
+        width = min(width, w)
+        next_size = pts[i + 1][0] if i + 1 < len(pts) else 0
+        area += (size - next_size) * (n - width)
+    return area
+
+
+def score(points, n):
+    """The ESA leaderboard score of a set of (size, width) points: -hypervolume with reference
+    point (n, n). Lower (more negative) is better; easy: about -1.8 million."""
+    return -esa_area(points, n)
 
 
 def min_degree_order(adj):
@@ -173,11 +215,11 @@ class Archive:
         return result
 
     def select(self, k=20):
-        """Greedy: pick k points one by one, each time the one that adds most hypervolume."""
+        """Greedy: pick k points one by one, each time the one that adds most to the ESA score."""
         candidates = self.nondominated()
         chosen = []
         while candidates and len(chosen) < k:
-            best = max(candidates, key=lambda c: hypervolume(
+            best = max(candidates, key=lambda c: esa_area(
                 [(s, w) for s, w, _ in chosen + [c]], self.n))
             chosen.append(best)
             candidates.remove(best)
@@ -185,7 +227,10 @@ class Archive:
 
 
 def torso_size(degrees, w):
-    """f_w(perm): the largest torso size with width <= w (0 if even the last vertex is too wide)."""
+    """f_w(perm): the largest torso size with width <= w (0 if even the last vertex is too wide,
+    or if the permutation is invalid for ESA because some vertex has a degree above 500)."""
+    if max(degrees) > MAX_TW:
+        return 0
     for i in range(len(degrees) - 1, -1, -1):
         if degrees[i] > w:
             return len(degrees) - 1 - i
@@ -237,7 +282,7 @@ def targets(points, k):
 def describe(name, adj, perm):
     degrees = out_degrees(adj, perm)
     points = front(degrees)
-    print(f"{name:<28} width(t=0) = {min(max(degrees), W_MAX):4}   front points = {len(points):4}   "
+    print(f"{name:<28} width(t=0) = {width_at(degrees, 0):4}   front points = {len(points):4}   "
           f"HV = {hypervolume(points, len(adj)):.5f}")
     return points
 
@@ -280,7 +325,8 @@ def run(path, time_limit, seed, out=None, problem_id=None):
 
     chosen = archive.select(20)
     hv = hypervolume([(s, w) for s, w, _ in chosen], n)
-    print(f"Final answer: {len(chosen)} decision vectors, HV = {hv:.5f}")
+    print(f"Final answer: {len(chosen)} decision vectors, HV = {hv:.5f}, "
+          f"ESA score = {score([(s, w) for s, w, _ in chosen], n):,.0f}")
     print("  (size, width): " + "  ".join(f"({s}, {w})" for s, w, _ in chosen))
 
     # check every chosen vector again from scratch
@@ -288,7 +334,7 @@ def run(path, time_limit, seed, out=None, problem_id=None):
     for size, width, perm in chosen:
         x = list(perm) + [n - size]
         degrees = out_degrees(adj, x[:-1])
-        assert sorted(x[:-1]) == list(range(n)) and min(max(degrees[x[-1]:]), W_MAX) == width
+        assert sorted(x[:-1]) == list(range(n)) and width_at(degrees, x[-1]) == width
         vectors.append(x)
     if out:
         submission = [{"decisionVector": vectors, "problem": problem_id,

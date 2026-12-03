@@ -1,30 +1,30 @@
 === data/torso/medium.gr: n = 1399 vertices, m = 13799 edges (read in 0.0s) ===
 Landscape: n! * n = 1399! * 1399 ~ 10^3799
-random permutation           width(t=0) =  501   front points =  502   HV = 0.17975
-  (one evaluation: 0.048s)
+random permutation           width(t=0) =  501   front points =    1   HV = 0.00000
+  (one evaluation: 0.045s)
 min-degree (0.5s)            width(t=0) =  285   front points =  286   HV = 0.48928
 Simulated annealing, 19 target widths x 31.6s (maximize the torso size with width <= w):
-  w <=   0: torso size     1 ->     1  (307 iterations, 307 accepted)
-  w <=  15: torso size    16 ->    16  (206 iterations, 206 accepted)
-  w <=  31: torso size    32 ->    32  (199 iterations, 199 accepted)
-  w <=  47: torso size    48 ->    48  (167 iterations, 167 accepted)
-  w <=  63: torso size    64 ->    64  (208 iterations, 208 accepted)
-  w <=  79: torso size    80 ->    80  (256 iterations, 256 accepted)
-  w <=  95: torso size    96 ->    96  (270 iterations, 270 accepted)
-  w <= 111: torso size   112 ->   112  (206 iterations, 206 accepted)
-  w <= 127: torso size   128 ->   128  (211 iterations, 211 accepted)
-  w <= 143: torso size   144 ->   144  (214 iterations, 214 accepted)
-  w <= 158: torso size   160 ->   160  (192 iterations, 192 accepted)
-  w <= 174: torso size   176 ->   176  (193 iterations, 193 accepted)
-  w <= 190: torso size   192 ->   192  (177 iterations, 177 accepted)
-  w <= 206: torso size   208 ->   208  (186 iterations, 186 accepted)
-  w <= 222: torso size   224 ->   224  (191 iterations, 191 accepted)
-  w <= 238: torso size   240 ->   240  (206 iterations, 206 accepted)
-  w <= 254: torso size   256 ->   256  (206 iterations, 206 accepted)
-  w <= 270: torso size   272 ->   272  (209 iterations, 209 accepted)
-  w <= 284: torso size   286 ->   286  (213 iterations, 213 accepted)
-Front from min-degree HV = 0.48928, archive HV = 0.48948
-Final answer: 20 decision vectors, HV = 0.48655
-  (size, width): (1399, 285)  (269, 267)  (252, 250)  (235, 233)  (218, 216)  (200, 198)  (183, 181)  (166, 164)  (149, 147)  (138, 137)  (129, 128)  (111, 110)  (101, 100)  (92, 91)  (74, 73)  (64, 63)  (55, 54)  (37, 36)  (27, 26)  (18, 17)
+  w <=   0: torso size     1 ->     1  (896 iterations, 896 accepted)
+  w <=  15: torso size    16 ->    16  (1248 iterations, 997 accepted)
+  w <=  31: torso size    32 ->    32  (1190 iterations, 891 accepted)
+  w <=  47: torso size    48 ->    48  (1218 iterations, 1012 accepted)
+  w <=  63: torso size    64 ->    64  (1221 iterations, 895 accepted)
+  w <=  79: torso size    80 ->    80  (952 iterations, 797 accepted)
+  w <=  95: torso size    96 ->    96  (352 iterations, 265 accepted)
+  w <= 111: torso size   112 ->   112  (397 iterations, 354 accepted)
+  w <= 127: torso size   128 ->   128  (1299 iterations, 984 accepted)
+  w <= 143: torso size   145 ->   145  (1239 iterations, 904 accepted)
+  w <= 158: torso size   160 ->   288  (1289 iterations, 884 accepted)
+  w <= 174: torso size   306 ->   343  (1287 iterations, 814 accepted)
+  w <= 190: torso size   362 ->   383  (1204 iterations, 843 accepted)
+  w <= 206: torso size   404 ->   418  (1227 iterations, 800 accepted)
+  w <= 222: torso size   438 ->   461  (1227 iterations, 763 accepted)
+  w <= 238: torso size   480 ->   502  (955 iterations, 612 accepted)
+  w <= 254: torso size   519 ->   531  (365 iterations, 261 accepted)
+  w <= 270: torso size   552 ->   561  (362 iterations, 231 accepted)
+  w <= 284: torso size   578 ->   579  (148 iterations, 94 accepted)
+Front from min-degree HV = 0.48928, archive HV = 0.54088
+Final answer: 20 decision vectors, HV = 0.53661, ESA score = -1,632,411
+  (size, width): (1399, 285)  (558, 267)  (522, 245)  (484, 229)  (458, 214)  (420, 201)  (393, 188)  (345, 171)  (310, 155)  (284, 144)  (262, 133)  (241, 123)  (217, 112)  (98, 97)  (84, 83)  (70, 69)  (56, 55)  (42, 41)  (28, 27)  (14, 13)
 Submission written to results/torso_medium_sa.json
 

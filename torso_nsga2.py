@@ -11,7 +11,7 @@ Representation
 An individual is (permutation, t), i.e. exactly one decision vector, so it is one point
 (size, width) in objective space. Both objectives are written as minimization:
     f1 = t           (small t  = big torso)
-    f2 = width       (widths above 500 count as 501, as in the ESA scoring)
+    f2 = width       (501 if any vertex has a degree above 500, as in the ESA evaluator)
 
 NSGA-II (Deb et al., 2002)
 -------
@@ -55,7 +55,7 @@ import random
 import time
 
 from torso_decomposition import (PROBLEMS, Archive, W_MAX, front, hypervolume, min_degree_order,
-                                 out_degrees, read_graph)
+                                 out_degrees, read_graph, score, width_at)
 from torso_hill_climbing import exact_front, nondominated, save_json
 
 
@@ -159,7 +159,7 @@ class NSGA2:
         degrees = out_degrees(self.adj, ind.perm)
         self.evaluations += 1
         self.archive.add(ind.perm, front(degrees))         # all thresholds of this order
-        width = min(max(degrees[ind.t:]), W_MAX)
+        width = width_at(degrees, ind.t)
         ind.f = (ind.t, width)
 
     def initial_population(self, init):
@@ -252,7 +252,7 @@ def run(path, pop_size, generations, time_limit, seed, init, pc, pm, pt, results
     print(f"  final population, first front (size, width): {pop_points}")
     print(f"  final population HV = {hypervolume(pop_points, n):.5f}")
     print(f"  archive front: {sorted(found, reverse=True)[:25]}{' ...' if len(found) > 25 else ''}")
-    print(f"  archive HV = {hv:.5f}")
+    print(f"  archive HV = {hv:.5f}, ESA score = {score(found, n):,.0f}")
     if upper is not None:
         reached = "optimum reached" if hv >= upper - 1e-12 else "optimum NOT reached"
         print(f"  upper bound {upper:.5f}, gap {upper - hv:.5f} "
@@ -268,7 +268,7 @@ def run(path, pop_size, generations, time_limit, seed, init, pc, pm, pt, results
     for size, width, perm in algo.archive.select(20):
         x = list(perm) + [n - size]
         assert sorted(x[:-1]) == list(range(n))
-        assert min(max(out_degrees(adj, x[:-1])[x[-1]:]), W_MAX) == width
+        assert width_at(out_degrees(adj, x[:-1]), x[-1]) == width
         vectors.append({"size": size, "width": width, "x": x})
     chosen_hv = hypervolume([(v["size"], v["width"]) for v in vectors], n)
     name = os.path.splitext(os.path.basename(path))[0]
@@ -276,7 +276,7 @@ def run(path, pop_size, generations, time_limit, seed, init, pc, pm, pt, results
     save_json(out, path, f"NSGA-II, population {pop_size}, {gens} generations, "
               f"{algo.evaluations} evaluations, OX + swap, init {init}, seed {seed}",
               vectors, chosen_hv, problem=PROBLEMS.get(name))   # ESA id for easy/medium/hard
-    print(f"\n  {len(vectors)} decision vectors (HV {chosen_hv:.5f}) saved to {out}\n")
+    print(f"\n  {len(vectors)} decision vectors (HV {chosen_hv:.5f}, ESA score {score([(v['size'], v['width']) for v in vectors], n):,.0f}) saved to {out}\n")
 
 
 def main():
