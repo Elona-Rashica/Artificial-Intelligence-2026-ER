@@ -53,7 +53,7 @@ import random
 import re
 import time
 
-from torso_decomposition import front, hypervolume, out_degrees, read_graph, W_MAX
+from torso_decomposition import front, hypervolume, out_degrees, read_graph, score, width_at, W_MAX
 
 
 def generate_instance(n, extra, seed, path):
@@ -210,7 +210,7 @@ def decision_vectors(adj, best):
         perm = best[size][1]
         x = list(perm) + [n - size]
         assert sorted(x[:-1]) == list(range(n))
-        assert max(out_degrees(adj, x[:-1])[x[-1]:]) == width
+        assert width_at(out_degrees(adj, x[:-1]), x[-1]) == width
         vectors.append({"size": size, "width": width, "x": x})
     return vectors
 
@@ -223,7 +223,8 @@ def save_json(path, instance, method, vectors, hv, problem=None):
              "challenge": "spoc-3-torso-decompositions",
              "method": method,
              "hypervolume": round(hv, 6),
-             "points": vectors}]
+             "score": score([(v["size"], v["width"]) for v in vectors], len(vectors[0]["x"]) - 1),
+             "points": [{**v, "fitness": [v["width"], v["x"][-1]]} for v in vectors]}]
     text = json.dumps(data, indent=2)
     # one decision vector per line instead of one number per line
     text = re.sub(r"\[\s+([-\d,\s]+?)\s+\]", lambda m: "[" + ", ".join(m.group(1).split()).replace(",,", ",") + "]", text)
@@ -257,7 +258,7 @@ def run(n, extra, seed, restarts, path, results="results"):
     print(f"  {stats['evaluations']} evaluations, {stats['steps']} improving steps, {elapsed:.1f}s")
     print(f"  best single local optimum HV = {best_single:.5f}")
     print(f"  archive front: {found}")
-    print(f"  archive HV = {hv:.5f}  (upper bound {upper:.5f}, gap {upper - hv:.5f}, "
+    print(f"  archive HV = {hv:.5f}, ESA score = {score(found, n):,.0f}  (upper bound {upper:.5f}, gap {upper - hv:.5f}, "
           f"{100 * hv / upper:.2f}% of the optimum)")
     if reached_at:
         print(f"  optimum reached after {reached_at} restart(s)")

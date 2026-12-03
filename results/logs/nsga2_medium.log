@@ -1,33 +1,94 @@
 === data/torso/medium.gr: n = 1399, m = 13799 ===
 NSGA-II: population 50, OX crossover p = 0.9, swap mutation p = 0.5, t mutation p = 0.3, init = mixed, seed 1
-  gen    1:    100 evaluations,  14 points on the first front, archive HV 0.49021
-  gen    5:    300 evaluations,  40 points on the first front, archive HV 0.49228
-  gen   10:    550 evaluations,  44 points on the first front, archive HV 0.49393
-  gen   15:    800 evaluations,  46 points on the first front, archive HV 0.49535
-  gen   20:   1050 evaluations,  46 points on the first front, archive HV 0.49802
-  gen   25:   1300 evaluations,  45 points on the first front, archive HV 0.49824
-  gen   30:   1550 evaluations,  45 points on the first front, archive HV 0.49824
-  gen   35:   1800 evaluations,  44 points on the first front, archive HV 0.49827
-  gen   40:   2050 evaluations,  46 points on the first front, archive HV 0.49832
-  gen   45:   2300 evaluations,  45 points on the first front, archive HV 0.49834
-  gen   50:   2550 evaluations,  46 points on the first front, archive HV 0.49847
-  gen   55:   2800 evaluations,  44 points on the first front, archive HV 0.49854
-  gen   60:   3050 evaluations,  42 points on the first front, archive HV 0.49880
-  gen   65:   3300 evaluations,  43 points on the first front, archive HV 0.49895
-  gen   70:   3550 evaluations,  41 points on the first front, archive HV 0.49900
-  gen   75:   3800 evaluations,  42 points on the first front, archive HV 0.49902
-  gen   80:   4050 evaluations,  44 points on the first front, archive HV 0.49905
-  gen   85:   4300 evaluations,  45 points on the first front, archive HV 0.49918
-  gen   90:   4550 evaluations,  39 points on the first front, archive HV 0.49918
-  gen   95:   4800 evaluations,  43 points on the first front, archive HV 0.49929
-  gen  100:   5050 evaluations,  41 points on the first front, archive HV 0.49932
-  gen  105:   5300 evaluations,  41 points on the first front, archive HV 0.49937
+  gen    1:    100 evaluations,   2 points on the first front, archive HV 0.48945
+  gen    5:    300 evaluations,   2 points on the first front, archive HV 0.48956
+  gen   10:    550 evaluations,  33 points on the first front, archive HV 0.49024
+  gen   15:    800 evaluations,  42 points on the first front, archive HV 0.49024
+  gen   20:   1050 evaluations,  46 points on the first front, archive HV 0.49024
+  gen   25:   1300 evaluations,  39 points on the first front, archive HV 0.49036
+  gen   30:   1550 evaluations,  42 points on the first front, archive HV 0.49549
+  gen   35:   1800 evaluations,  43 points on the first front, archive HV 0.49585
+  gen   40:   2050 evaluations,  38 points on the first front, archive HV 0.49652
+  gen   45:   2300 evaluations,  36 points on the first front, archive HV 0.49712
+  gen   50:   2550 evaluations,  44 points on the first front, archive HV 0.49727
+  gen   55:   2800 evaluations,  45 points on the first front, archive HV 0.49742
+  gen   60:   3050 evaluations,  43 points on the first front, archive HV 0.49742
+  gen   65:   3300 evaluations,  44 points on the first front, archive HV 0.49780
+  gen   70:   3550 evaluations,  44 points on the first front, archive HV 0.49812
+  gen   75:   3800 evaluations,  44 points on the first front, archive HV 0.49821
+  gen   80:   4050 evaluations,  45 points on the first front, archive HV 0.49854
+  gen   85:   4300 evaluations,  42 points on the first front, archive HV 0.49874
+  gen   90:   4550 evaluations,  43 points on the first front, archive HV 0.49886
+  gen   95:   4800 evaluations,  42 points on the first front, archive HV 0.49891
+  gen  100:   5050 evaluations,  42 points on the first front, archive HV 0.49919
+  gen  105:   5300 evaluations,  41 points on the first front, archive HV 0.49919
+  gen  110:   5550 evaluations,  42 points on the first front, archive HV 0.49919
+  gen  115:   5800 evaluations,  42 points on the first front, archive HV 0.49935
+  gen  120:   6050 evaluations,  45 points on the first front, archive HV 0.49944
+  gen  125:   6300 evaluations,  45 points on the first front, archive HV 0.49944
+  gen  130:   6550 evaluations,  44 points on the first front, archive HV 0.49944
+  gen  135:   6800 evaluations,  41 points on the first front, archive HV 0.49948
+  gen  140:   7050 evaluations,  44 points on the first front, archive HV 0.49948
+  gen  145:   7300 evaluations,  43 points on the first front, archive HV 0.49973
+  gen  150:   7550 evaluations,  44 points on the first front, archive HV 0.49976
+  gen  155:   7800 evaluations,  45 points on the first front, archive HV 0.49976
+  gen  160:   8050 evaluations,  42 points on the first front, archive HV 0.49976
+  gen  165:   8300 evaluations,  42 points on the first front, archive HV 0.49976
+  gen  170:   8550 evaluations,  43 points on the first front, archive HV 0.49976
+  gen  175:   8800 evaluations,  42 points on the first front, archive HV 0.49976
+  gen  180:   9050 evaluations,  40 points on the first front, archive HV 0.49985
+  gen  185:   9300 evaluations,  40 points on the first front, archive HV 0.50044
+  gen  190:   9550 evaluations,  40 points on the first front, archive HV 0.50069
+  gen  195:   9800 evaluations,  42 points on the first front, archive HV 0.50073
+  gen  200:  10050 evaluations,  44 points on the first front, archive HV 0.50073
+  gen  205:  10300 evaluations,  45 points on the first front, archive HV 0.50081
+  gen  210:  10550 evaluations,  44 points on the first front, archive HV 0.50082
+  gen  215:  10800 evaluations,  43 points on the first front, archive HV 0.50089
+  gen  220:  11050 evaluations,  41 points on the first front, archive HV 0.50089
+  gen  225:  11300 evaluations,  42 points on the first front, archive HV 0.50089
+  gen  230:  11550 evaluations,  43 points on the first front, archive HV 0.50089
+  gen  235:  11800 evaluations,  40 points on the first front, archive HV 0.50096
+  gen  240:  12050 evaluations,  42 points on the first front, archive HV 0.50109
+  gen  245:  12300 evaluations,  43 points on the first front, archive HV 0.50109
+  gen  250:  12550 evaluations,  43 points on the first front, archive HV 0.50117
+  gen  255:  12800 evaluations,  44 points on the first front, archive HV 0.50124
+  gen  260:  13050 evaluations,  42 points on the first front, archive HV 0.50155
+  gen  265:  13300 evaluations,  45 points on the first front, archive HV 0.50155
+  gen  270:  13550 evaluations,  44 points on the first front, archive HV 0.50182
+  gen  275:  13800 evaluations,  45 points on the first front, archive HV 0.50182
+  gen  280:  14050 evaluations,  43 points on the first front, archive HV 0.50182
+  gen  285:  14300 evaluations,  43 points on the first front, archive HV 0.50182
+  gen  290:  14550 evaluations,  43 points on the first front, archive HV 0.50197
+  gen  295:  14800 evaluations,  40 points on the first front, archive HV 0.50197
+  gen  300:  15050 evaluations,  38 points on the first front, archive HV 0.50197
+  gen  305:  15300 evaluations,  37 points on the first front, archive HV 0.50197
+  gen  310:  15550 evaluations,  41 points on the first front, archive HV 0.50197
+  gen  315:  15800 evaluations,  43 points on the first front, archive HV 0.50197
+  gen  320:  16050 evaluations,  42 points on the first front, archive HV 0.50202
+  gen  325:  16300 evaluations,  40 points on the first front, archive HV 0.50216
+  gen  330:  16550 evaluations,  42 points on the first front, archive HV 0.50216
+  gen  335:  16800 evaluations,  42 points on the first front, archive HV 0.50223
+  gen  340:  17050 evaluations,  44 points on the first front, archive HV 0.50223
+  gen  345:  17300 evaluations,  39 points on the first front, archive HV 0.50224
+  gen  350:  17550 evaluations,  38 points on the first front, archive HV 0.50229
+  gen  355:  17800 evaluations,  43 points on the first front, archive HV 0.50229
+  gen  360:  18050 evaluations,  41 points on the first front, archive HV 0.50230
+  gen  365:  18300 evaluations,  38 points on the first front, archive HV 0.50230
+  gen  370:  18550 evaluations,  43 points on the first front, archive HV 0.50248
+  gen  375:  18800 evaluations,  41 points on the first front, archive HV 0.50248
+  gen  380:  19050 evaluations,  43 points on the first front, archive HV 0.50250
+  gen  385:  19300 evaluations,  43 points on the first front, archive HV 0.50251
+  gen  390:  19550 evaluations,  42 points on the first front, archive HV 0.50251
+  gen  395:  19800 evaluations,  42 points on the first front, archive HV 0.50253
+  gen  400:  20050 evaluations,  43 points on the first front, archive HV 0.50253
+  gen  405:  20300 evaluations,  44 points on the first front, archive HV 0.50253
+  gen  410:  20550 evaluations,  43 points on the first front, archive HV 0.50256
 
-105 generations, 5300 evaluations, 600.2s
-  final population, first front (size, width): [(1399, 285), (315, 280), (303, 272), (296, 265), (289, 260), (283, 255), (281, 250), (271, 242), (264, 236), (255, 227), (243, 215), (236, 206), (223, 196), (219, 194), (216, 188), (202, 180), (197, 170), (190, 163), (182, 155), (176, 149), (156, 138), (153, 129), (139, 118), (132, 106), (121, 100), (113, 92), (106, 85), (101, 80), (93, 72), (87, 67), (81, 61), (68, 55), (66, 52), (60, 45), (53, 40), (43, 29), (40, 28), (28, 18), (16, 15), (7, 6), (1, 0)]
-  final population HV = 0.49643
-  archive front: [(1399, 285), (319, 284), (318, 283), (317, 282), (316, 281), (315, 280), (314, 279), (312, 278), (311, 277), (310, 276), (309, 275), (308, 274), (307, 273), (306, 272), (305, 271), (304, 270), (303, 269), (301, 268), (300, 267), (299, 266), (297, 265), (296, 264), (295, 263), (294, 262), (293, 261)] ...
-  archive HV = 0.49937
+414 generations, 20750 evaluations, 662.7s
+  final population, first front (size, width): [(1399, 285), (324, 281), (313, 270), (304, 263), (295, 253), (281, 243), (278, 239), (275, 233), (258, 220), (251, 209), (243, 202), (235, 198), (228, 191), (225, 186), (220, 183), (214, 175), (210, 171), (201, 165), (200, 163), (189, 152), (186, 150), (176, 146), (166, 134), (161, 131), (155, 123), (146, 114), (132, 102), (123, 99), (119, 95), (118, 90), (114, 86), (106, 82), (96, 69), (87, 63), (85, 61), (78, 54), (75, 51), (66, 42), (59, 36), (48, 28), (33, 23), (16, 15), (4, 3), (1, 0)]
+  final population HV = 0.49984
+  archive front: [(1399, 285), (329, 284), (328, 283), (327, 282), (326, 281), (325, 280), (324, 279), (323, 278), (322, 277), (321, 276), (320, 275), (317, 274), (316, 273), (315, 272), (314, 271), (313, 270), (312, 269), (311, 268), (310, 267), (309, 266), (308, 265), (307, 264), (306, 263), (305, 262), (304, 261)] ...
+  archive HV = 0.50256, ESA score = -1,608,548
 
-  20 decision vectors (HV 0.49626) saved to results\torso_medium_nsga2.json
+  20 decision vectors (HV 0.49940, ESA score -1,606,328) saved to results\torso_medium_nsga2.json
 
