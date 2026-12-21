@@ -1,0 +1,408 @@
+[
+  {
+    "fen": "8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1",
+    "side": "White",
+    "eval": {
+      "material": [
+        1100,
+        1100,
+        0
+      ],
+      "position": [
+        22,
+        -3,
+        25
+      ],
+      "king safety": [
+        -24,
+        -18,
+        -6
+      ],
+      "mobility": [
+        17,
+        20,
+        -3
+      ],
+      "pawns": [
+        1,
+        0,
+        1
+      ]
+    },
+    "results": [
+      {
+        "algorithm": "MiniMax",
+        "depth": 1,
+        "nodes": 9,
+        "time_ms": 0.4,
+        "score": 965,
+        "score_text": "+9.65",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 1,
+        "nodes": 9,
+        "time_ms": 0.4,
+        "score": 965,
+        "score_text": "+9.65",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 1,
+        "nodes": 9,
+        "time_ms": 0.4,
+        "score": 965,
+        "score_text": "+9.65",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 2,
+        "nodes": 214,
+        "time_ms": 8.7,
+        "score": 953,
+        "score_text": "+9.53",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kh7"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 2,
+        "nodes": 52,
+        "time_ms": 2.3,
+        "score": 953,
+        "score_text": "+9.53",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kh7"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 2,
+        "nodes": 34,
+        "time_ms": 1.6,
+        "score": 953,
+        "score_text": "+9.53",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kh7"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 3,
+        "nodes": 4547,
+        "time_ms": 188.7,
+        "score": 1018,
+        "score_text": "+10.18",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 f6 2. Kf3"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 3,
+        "nodes": 343,
+        "time_ms": 14.8,
+        "score": 1018,
+        "score_text": "+10.18",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 f6 2. Kf3"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 3,
+        "nodes": 258,
+        "time_ms": 13.6,
+        "score": 1018,
+        "score_text": "+10.18",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 f6 2. Kf3"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 4,
+        "nodes": 109986,
+        "time_ms": 7079.3,
+        "score": 987,
+        "score_text": "+9.87",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kg8 2. Kf3 Kh7"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 4,
+        "nodes": 1901,
+        "time_ms": 327.8,
+        "score": 987,
+        "score_text": "+9.87",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kg8 2. Kf3 Kh7"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 4,
+        "nodes": 793,
+        "time_ms": 76.0,
+        "score": 987,
+        "score_text": "+9.87",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kg8 2. Kf3 Kh7"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 5,
+        "nodes": 2372297,
+        "time_ms": 134980.6,
+        "score": 1103,
+        "score_text": "+11.03",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kf8 2. Qf3 f5 3. Qxf5+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 5,
+        "nodes": 14514,
+        "time_ms": 865.7,
+        "score": 1103,
+        "score_text": "+11.03",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kf8 2. Qf3 f5 3. Qxf5+"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 5,
+        "nodes": 6962,
+        "time_ms": 386.8,
+        "score": 1103,
+        "score_text": "+11.03",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kf8 2. Qf3 f5 3. Qxf5+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 6,
+        "nodes": 90702,
+        "time_ms": 4152.0,
+        "score": 1003,
+        "score_text": "+10.03",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kf8 2. Qe5 Kg8 3. Kf3 g5"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 6,
+        "nodes": 17336,
+        "time_ms": 987.6,
+        "score": 1003,
+        "score_text": "+10.03",
+        "best_move": "Qxd5",
+        "pv": "1. Qxd5 Kf8 2. Kf3 Kg8 3. Qe5 g5"
+      }
+    ]
+  },
+  {
+    "fen": "8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 b - - 0 1",
+    "side": "Black",
+    "eval": {
+      "material": [
+        1100,
+        1100,
+        0
+      ],
+      "position": [
+        22,
+        -3,
+        25
+      ],
+      "king safety": [
+        -24,
+        -18,
+        -6
+      ],
+      "mobility": [
+        17,
+        20,
+        -3
+      ],
+      "pawns": [
+        1,
+        0,
+        1
+      ]
+    },
+    "results": [
+      {
+        "algorithm": "MiniMax",
+        "depth": 1,
+        "nodes": 29,
+        "time_ms": 1.5,
+        "score": -956,
+        "score_text": "-9.56",
+        "best_move": "Qxf3+",
+        "pv": "1... Qxf3+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 1,
+        "nodes": 29,
+        "time_ms": 1.7,
+        "score": -956,
+        "score_text": "-9.56",
+        "best_move": "Qxf3+",
+        "pv": "1... Qxf3+"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 1,
+        "nodes": 29,
+        "time_ms": 1.7,
+        "score": -956,
+        "score_text": "-9.56",
+        "best_move": "Qxf3+",
+        "pv": "1... Qxf3+"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 2,
+        "nodes": 508,
+        "time_ms": 32.6,
+        "score": 29,
+        "score_text": "+0.29",
+        "best_move": "Qg5+",
+        "pv": "1... Qg5+ 2. Kf1"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 2,
+        "nodes": 250,
+        "time_ms": 13.9,
+        "score": 29,
+        "score_text": "+0.29",
+        "best_move": "Qg5+",
+        "pv": "1... Qg5+ 2. Kf1"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 2,
+        "nodes": 119,
+        "time_ms": 5.6,
+        "score": 29,
+        "score_text": "+0.29",
+        "best_move": "Qg5+",
+        "pv": "1... Qg5+ 2. Kf1"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 3,
+        "nodes": 12720,
+        "time_ms": 602.3,
+        "score": -254,
+        "score_text": "-2.54",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kh2 Qxf2+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 3,
+        "nodes": 3258,
+        "time_ms": 145.4,
+        "score": -254,
+        "score_text": "-2.54",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kh2 Qxf2+"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 3,
+        "nodes": 1277,
+        "time_ms": 56.4,
+        "score": -254,
+        "score_text": "-2.54",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kh2 Qxf2+"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 4,
+        "nodes": 289748,
+        "time_ms": 12035.4,
+        "score": -77,
+        "score_text": "-0.77",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kg1 Qa1+ 3. Kh2"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 4,
+        "nodes": 12000,
+        "time_ms": 621.9,
+        "score": -77,
+        "score_text": "-0.77",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kg1 Qa1+ 3. Kh2"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 4,
+        "nodes": 4545,
+        "time_ms": 246.3,
+        "score": -77,
+        "score_text": "-0.77",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kg1 Qa1+ 3. Kh2"
+      },
+      {
+        "algorithm": "MiniMax",
+        "depth": 5,
+        "nodes": 6930048,
+        "time_ms": 378771.8,
+        "score": -248,
+        "score_text": "-2.48",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Qc6 Qb2 3. Kf3 Qxf2+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 5,
+        "nodes": 204957,
+        "time_ms": 8762.7,
+        "score": -248,
+        "score_text": "-2.48",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Qc6 Qb2 3. Kf3 Qxf2+"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 5,
+        "nodes": 37289,
+        "time_ms": 1680.6,
+        "score": -248,
+        "score_text": "-2.48",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Qc6 Qd2 3. Kf3 Qxf2+"
+      },
+      {
+        "algorithm": "Alpha-Beta",
+        "depth": 6,
+        "nodes": 1056735,
+        "time_ms": 45462.5,
+        "score": -91,
+        "score_text": "-0.91",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kg1 Qd2 3. Kh2 Qd6+ 4. Qf4"
+      },
+      {
+        "algorithm": "Alpha-Beta + ordering",
+        "depth": 6,
+        "nodes": 107041,
+        "time_ms": 5452.0,
+        "score": -91,
+        "score_text": "-0.91",
+        "best_move": "Qxd4",
+        "pv": "1... Qxd4 2. Kg1 Qd2 3. Kh2 Qd6+ 4. Qf4"
+      }
+    ]
+  }
+]

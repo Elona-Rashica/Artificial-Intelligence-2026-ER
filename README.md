@@ -1,9 +1,10 @@
 # Inteligjenca Artificiale 2026/27: detyrat semestrale
 
-Ky repo përmban zgjidhjet e dy detyrave semestrale:
+Ky repo përmban zgjidhjet e tri detyrave semestrale:
 
 - **Detyra 1:** teknikat e painformuara të kërkimit (DFS, BFS, IDDFS, backtracking, search trees).
 - **Detyra 2:** teknikat e informuara të kërkimit (A*), SAT, Constraint Programming (CSP) dhe metaheuristika.
+- **Detyra 3:** teoria e lojërave: MiniMax dhe Alpha-Beta pruning në një endgame shahu.
 
 Çdo problem është në një file të vetëm Python. Në fillim të çdo file-i (docstring) është modeli i
 problemit: variablat, domain-i, kufizimet, objective function dhe landscape. Kodi nuk përdor
@@ -13,7 +14,7 @@ librari të jashtme, vetëm bibliotekën standarde të Python.
 
 ```
 .
-├── main.py                   # menuja për të gjitha problemet (opsionet 1–10)
+├── main.py                   # menuja për të gjitha problemet (opsionet 1–11)
 ├── common.py                 # funksione ndihmëse të përbashkëta
 │
 ├── social_golfers.py         # Detyra 1.1  DFS + backtracking
@@ -29,7 +30,9 @@ librari të jashtme, vetëm bibliotekën standarde të Python.
 ├── torso_hill_climbing.py    #             hill climbing + optimumi i saktë (DP)
 ├── torso_nsga2.py            #             NSGA-II (evolutionary)
 ├── data/torso/               #             grafet e ESA-s (easy, medium, hard) + instanca e vogël
-└── results/                  #             zgjidhjet e Torso-s si JSON (formati i ESA-s) dhe log-et
+│
+├── chess_minimax.py          # Detyra 3    MiniMax + Alpha-Beta në shah
+└── results/                  #             zgjidhjet e Torso-s, rezultatet e shahut (JSON, MD, SVG) dhe log-et
 ```
 
 ## Ekzekutimi
@@ -57,6 +60,7 @@ Menuja:
 | 8 | Torso Decompositions (simulated annealing) |
 | 9 | Torso: hill climbing në një graf të vogël, krahasuar me optimumin |
 | 10 | Torso: NSGA-II |
+| 11 | Shahu: MiniMax kundrejt Alpha-Beta (të dy skenarët) |
 
 Çdo file mund të ekzekutohet edhe vetë, me më shumë opsione (`python <file>.py --help`):
 
@@ -72,6 +76,9 @@ python killer_sudoku.py hard
 python torso_decomposition.py medium --time 600 --out results/torso_medium_sa.json
 python torso_hill_climbing.py --restarts 20
 python torso_nsga2.py data/torso/easy.gr --init mixed --generations 100000 --time 60
+
+python chess_minimax.py --perft                # kontrolli i gjeneratorit të lëvizjeve
+python chess_minimax.py --depth 6 --minimax-depth 5 --out results/chess_minimax.json
 ```
 
 ---
@@ -194,3 +201,165 @@ grafet e ESA-s optimumi nuk dihet, sepse DP-ja do të kërkonte rreth 10⁴⁰�
 Çdo file JSON në `results/` është në formatin e dorëzimit të ESA-s (`decisionVector`, `problem`,
 `challenge`). File-at e hill climbing dhe NSGA-II kanë edhe `method`, `score` dhe `points`
 (size, width dhe fitness për çdo vektor).
+
+---
+
+## Detyra 3: Teoria e lojërave, MiniMax dhe Alpha-Beta Pruning (`chess_minimax.py`)
+
+Pozicioni fillestar (endgame), i analizuar me radhën e bardhë dhe me radhën e zezë:
+
+```text
+8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1
+
+8 . . . . . . . .
+7 . . . . . p k .        E bardha: Kg2, Qf3, d4, f2
+6 . . . . . . p .        E zeza:   Kg7, Qd5, f7, g6
+5 . . . q . . . .
+4 . . . P . . . .
+3 . . . . . Q . .
+2 . . . . . P K .
+1 . . . . . . . .
+  a b c d e f g h
+```
+
+### Modeli i lojës (AIMA §5.1)
+
+- **Gjendja:** tabela 10×12 (mailbox), radha, të drejtat e rokadës, katrori en passant.
+  Lëvizjet bëhen dhe kthehen me make / unmake, pa kopjuar tabelën.
+- **ACTIONS(s):** lëvizjet legale, me gjenerator të shkruar vetë (rokadë, en passant, promovim).
+  Gjeneratori është kontrolluar me **perft** në 5 pozicione standarde, dhe të gjitha numrat
+  përputhen me vlerat e publikuara (`python chess_minimax.py --perft`).
+- **Lojtarët:** e bardha është MAX dhe e zeza MIN. Të gjitha vlerat janë nga ana e së bardhës.
+- **TERMINAL / UTILITY:** mat = ±(100 000 − ply), që mati më i shpejtë të vlejë më shumë;
+  pat, përsëritje e pozicionit dhe rregulli i 50 lëvizjeve = 0.
+- **Cutoff (AIMA §5.4.2):** kërkimi ndalet në thellësinë d (në ply). Aty pozicioni merr vlerën e
+  evaluation function.
+
+### Evaluation function (AIMA §5.4.1)
+
+Shuma e ponderuar e karakteristikave, në centipawns (100 = një ushtar), e bardha minus e zeza:
+
+| # | Elementi | Si llogaritet |
+|:-:|:--|:--|
+| 1 | Vlera materiale | P 100, N 320, B 330, R 500, Q 900, çifti i fillimeve +30 |
+| 2 | Pozicioni i figurave | piece-square tables. Tabela e mbretit përzihet mes middlegame dhe endgame sipas fazës (materiali N/B/R/Q i mbetur) |
+| 3 | Siguria e mbretit | vetëm kur kundërshtari ka mbretëreshë: + ushtarët para mbretit, − katrorët rreth mbretit të sulmuar nga figurat e kundërshtarit, − afërsia e mbretëreshës kundërshtare |
+| 4 | Avantazhi pozicional | mobility (katrorët ku mund të lëvizë çdo N, B, R, Q) dhe struktura e ushtarëve (passed, doubled, isolated) |
+
+Pozicioni fillestar vlerësohet me **+0.17** (materiali është i barabartë):
+
+| Elementi | E bardha | E zeza | W − B |
+|:--|--:|--:|--:|
+| material | 1100 | 1100 | +0 |
+| position | 22 | −3 | +25 |
+| king safety | −24 | −18 | −6 |
+| mobility | 17 | 20 | −3 |
+| pawns | 1 | 0 | +1 |
+| **EVAL(s)** | | | **+17** |
+
+### Algoritmet
+
+- **MiniMax** (AIMA fig. 5.3): MAX-VALUE / MIN-VALUE mbi gjithë pemën deri në thellësinë d, O(b<sup>d</sup>).
+- **Alpha-Beta** (AIMA fig. 5.7): e njëjta pemë dhe e njëjta renditje e lëvizjeve, por një degë
+  pritet sapo α ≥ β. Prandaj duhet të japë saktësisht të njëjtën vlerë dhe të njëjtën lëvizje si
+  MiniMax. Programi e kontrollon këtë në çdo thellësi.
+- **Alpha-Beta + ordering** (AIMA §5.3.1): iterative deepening. Së pari provohet lëvizja e PV-së
+  nga thellësia d − 1, pastaj kapjet (MVV-LVA), promovimet dhe killer moves. Numri i nyjeve
+  përfshin të gjitha iteracionet 1..d.
+
+Një **nyje** është një pozicion i vizituar (një thirrje e funksionit të kërkimit). **PV** është
+vargu i lëvizjeve kur të dy lojtarët luajnë lëvizjet që kërkimi i gjen më të mira.
+
+### Tabela e krahasimit (rezultate reale)
+
+Python 3.14, një thread. Rezultatet e plota janë te `results/chess_minimax.md` dhe
+`results/chess_minimax.json`, kurse log-u te `results/logs/chess.log`.
+
+**White to move**
+
+| Depth | Algorithm | Nodes Explored | Execution Time (ms) | Best Move | Score | Principal Variation |
+|:-:|:--|--:|--:|:-:|--:|:--|
+| 1 | MiniMax | 9 | 0.4 | Qxd5 | +9.65 | 1. Qxd5 |
+| 1 | Alpha-Beta | 9 | 0.4 | Qxd5 | +9.65 | 1. Qxd5 |
+| 2 | MiniMax | 214 | 8.7 | Qxd5 | +9.53 | 1. Qxd5 Kh7 |
+| 2 | Alpha-Beta | 52 | 2.3 | Qxd5 | +9.53 | 1. Qxd5 Kh7 |
+| 3 | MiniMax | 4,547 | 188.7 | Qxd5 | +10.18 | 1. Qxd5 f6 2. Kf3 |
+| 3 | Alpha-Beta | 343 | 14.8 | Qxd5 | +10.18 | 1. Qxd5 f6 2. Kf3 |
+| 4 | MiniMax | 109,986 | 7,079.3 | Qxd5 | +9.87 | 1. Qxd5 Kg8 2. Kf3 Kh7 |
+| 4 | Alpha-Beta | 1,901 | 327.8 | Qxd5 | +9.87 | 1. Qxd5 Kg8 2. Kf3 Kh7 |
+| 4 | Alpha-Beta + ordering | 793 | 76.0 | Qxd5 | +9.87 | 1. Qxd5 Kg8 2. Kf3 Kh7 |
+| 5 | MiniMax | 2,372,297 | 134,980.6 | Qxd5 | +11.03 | 1. Qxd5 Kf8 2. Qf3 f5 3. Qxf5+ |
+| 5 | Alpha-Beta | 14,514 | 865.7 | Qxd5 | +11.03 | 1. Qxd5 Kf8 2. Qf3 f5 3. Qxf5+ |
+| 6 | Alpha-Beta | 90,702 | 4,152.0 | Qxd5 | +10.03 | 1. Qxd5 Kf8 2. Qe5 Kg8 3. Kf3 g5 |
+| 6 | Alpha-Beta + ordering | 17,336 | 987.6 | Qxd5 | +10.03 | 1. Qxd5 Kf8 2. Kf3 Kg8 3. Qe5 g5 |
+
+**Black to move**
+
+| Depth | Algorithm | Nodes Explored | Execution Time (ms) | Best Move | Score | Principal Variation |
+|:-:|:--|--:|--:|:-:|--:|:--|
+| 1 | MiniMax | 29 | 1.5 | Qxf3+ | −9.56 | 1... Qxf3+ |
+| 1 | Alpha-Beta | 29 | 1.7 | Qxf3+ | −9.56 | 1... Qxf3+ |
+| 2 | MiniMax | 508 | 32.6 | Qg5+ | +0.29 | 1... Qg5+ 2. Kf1 |
+| 2 | Alpha-Beta | 250 | 13.9 | Qg5+ | +0.29 | 1... Qg5+ 2. Kf1 |
+| 3 | MiniMax | 12,720 | 602.3 | Qxd4 | −2.54 | 1... Qxd4 2. Kh2 Qxf2+ |
+| 3 | Alpha-Beta | 3,258 | 145.4 | Qxd4 | −2.54 | 1... Qxd4 2. Kh2 Qxf2+ |
+| 4 | MiniMax | 289,748 | 12,035.4 | Qxd4 | −0.77 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2 |
+| 4 | Alpha-Beta | 12,000 | 621.9 | Qxd4 | −0.77 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2 |
+| 4 | Alpha-Beta + ordering | 4,545 | 246.3 | Qxd4 | −0.77 | 1... Qxd4 2. Kg1 Qa1+ 3. Kh2 |
+| 5 | MiniMax | 6,930,048 | 378,771.8 | Qxd4 | −2.48 | 1... Qxd4 2. Qc6 Qb2 3. Kf3 Qxf2+ |
+| 5 | Alpha-Beta | 204,957 | 8,762.7 | Qxd4 | −2.48 | 1... Qxd4 2. Qc6 Qb2 3. Kf3 Qxf2+ |
+| 6 | Alpha-Beta | 1,056,735 | 45,462.5 | Qxd4 | −0.91 | 1... Qxd4 2. Kg1 Qd2 3. Kh2 Qd6+ 4. Qf4 |
+| 6 | Alpha-Beta + ordering | 107,041 | 5,452.0 | Qxd4 | −0.91 | 1... Qxd4 2. Kg1 Qd2 3. Kh2 Qd6+ 4. Qf4 |
+
+Alpha-Beta + ordering për d = 1–3 dhe d = 5 është te `results/chess_minimax.md`. Në d = 6, MiniMax
+do të kërkonte rreth 1.6 · 10<sup>8</sup> nyje (rreth 2.5 orë), prandaj nuk është ekzekutuar.
+
+![MiniMax kundrejt Alpha-Beta](results/chess_minimax.svg)
+
+### Analiza
+
+**Lëvizja më e mirë.**
+
+- **E bardha luan `Qxd5` në çdo thellësi** dhe fiton mbretëreshën (≈ +10). Mbretëresha e zezë në
+  d5 nuk mbrohet nga asgjë. Mbretëresha e bardhë në f3 është e lidhur (pinned) në diagonalen
+  d5–g2, prandaj e bardha ka vetëm 8 lëvizje legale.
+- **E zeza luan `Qxd4` nga d = 3 deri në d = 6.** E merr ushtarin d4, e largon mbretëreshën nga
+  diagonalja e sulmuar dhe e mban mbretin e bardhë nën presion. Vlera mbetet afër barazimit
+  (−0.8 deri −2.5).
+- Në d = 1, e zeza zgjedh `Qxf3+` me −9.56: e sheh vetëm marrjen e mbretëreshës dhe jo `Kxf3`.
+  Në d = 2 e sheh rimarrjen dhe zgjedh `Qg5+`.
+
+**Horizon effect (AIMA §5.4.2).** Për të zezën, vlera lëkundet sipas thellësisë: −2.54, −0.77,
+−2.48, −0.91. Në thellësitë tek, lëvizja e fundit e PV-së është e zezës (`Qxf2+`), dhe kërkimi
+ndalet para se e bardha të përgjigjet, prandaj kapja duket më e mirë se ç'është. Thellësitë çift
+janë më të besueshme. Quiescence search do ta zbuste këtë. Nuk është shtuar, që MiniMax dhe
+Alpha-Beta të krahasohen mbi të njëjtën pemë fikse.
+
+**Alpha-Beta e ruan rezultatin optimal.** Në çdo thellësi dhe për të dy lojtarët, MiniMax dhe
+Alpha-Beta japin **të njëjtën vlerë, të njëjtën lëvizje dhe të njëjtën PV**. Alpha-Beta pret vetëm
+degë që nuk mund ta ndryshojnë vendimin.
+
+**Reduktimi i nyjeve dhe i kohës:**
+
+| | d | MiniMax | Alpha-Beta | Faktori | Alpha-Beta + ordering | Faktori |
+|:--|:-:|--:|--:|--:|--:|--:|
+| White | 4 | 109,986 | 1,901 | 58× | 793 | 139× |
+| White | 5 | 2,372,297 | 14,514 | 163× | 6,962 | 341× |
+| Black | 4 | 289,748 | 12,000 | 24× | 4,545 | 64× |
+| Black | 5 | 6,930,048 | 204,957 | 34× | 37,289 | 186× |
+
+Koha zvogëlohet pothuajse në të njëjtin raport. Te Black d = 5: 379 s për MiniMax, 8.8 s për
+Alpha-Beta dhe 1.7 s për Alpha-Beta + ordering.
+
+**Ndikimi i thellësisë.**
+
+- Te MiniMax, çdo ply shtesë i shumëzon nyjet afërsisht me b ≈ 18–25 (O(b<sup>d</sup>)).
+- Te Alpha-Beta pa renditje, faktori është 4–17 për ply, sepse lëvizjet provohen në radhën
+  e gjenerimit.
+- Me move ordering, faktori bie në 2.5–11, mesatarisht afër √b ≈ 5 të rastit më të mirë O(b<sup>d/2</sup>)
+  (AIMA §5.3.1).
+- Në kohën që MiniMax arrin d = 4, Alpha-Beta + ordering arrin d = 6. Kjo përputhet me AIMA-n:
+  alpha-beta e zgjidh afërsisht dyfish më thellë në të njëjtën kohë.
+- Fitimi rritet me thellësinë: 2–4× në d = 2, 24–163× në d = 4–5.
+- Te Alpha-Beta, faktori është më i madh kur d bëhet tek (2 → 3, 4 → 5). Pema minimale e
+  alpha-beta ka b<sup>⌈d/2⌉</sup> + b<sup>⌊d/2⌋</sup> − 1 gjethe (Knuth & Moore), dhe ⌈d/2⌉ rritet vetëm kur d bëhet tek.

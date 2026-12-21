@@ -1,5 +1,6 @@
 """Detyra 1 - Uninformed search techniques.
 Detyra 2 - Informed search (A*), SAT, Constraint Programming, metaheuristics.
+Detyra 3 - Game theory: MiniMax and Alpha-Beta pruning on a chess endgame.
 
 Run one problem with default settings, or run each module directly for more options:
     python social_golfers.py --help
@@ -12,8 +13,10 @@ Run one problem with default settings, or run each module directly for more opti
     python torso_decomposition.py --help
     python torso_hill_climbing.py --help
     python torso_nsga2.py --help
+    python chess_minimax.py --help
 """
 import blocked_queens
+import chess_minimax
 import guest_seating_sat
 import killer_sudoku
 import latin_square
@@ -37,6 +40,8 @@ def main():
     print("8. Torso decompositions (simulated annealing)")
     print("9. Torso decompositions: hill climbing on a small graph vs the exact optimum")
     print("10. Torso decompositions (NSGA-II with OX crossover)")
+    print("--- Detyra 3 ---")
+    print("11. Chess endgame: MiniMax vs Alpha-Beta pruning")
     choice = input("Choose a problem: ").strip()
     if choice == "1":
         weeks = input("Weeks (empty = search for the maximum): ").strip()
@@ -93,6 +98,11 @@ def main():
                             "results", 10)
         else:
             print("Unknown graph.")
+    elif choice == "11":
+        depth = int(input("Deepest search depth (empty = 4): ").strip() or 4)
+        for side in ("w", "b"):
+            fen = chess_minimax.START_FEN.replace(" w ", f" {side} ")
+            chess_minimax.analyse(fen, depth, min(depth, 4))
     else:
         print("Unknown choice.")
 
